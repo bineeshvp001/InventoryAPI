@@ -1,0 +1,135 @@
+﻿@page "/create-variant"
+@using InventoryShared.Models.DTOs.Product
+@using InventoryShared.Models.DTOs.Variant
+@using InventoryShared.Models.DTOs.VariantMaster
+@rendermode InteractiveServer
+@inject VariantServices variantService
+@inject ProductServices productService
+@inject VariantMasterServices variantMasterServices
+<h3>Create Variants</h3>
+@if (successMessage != null)
+{
+    <div class="alert alert-success">@successMessage</div>
+}
+@if (errorMessage != null)
+{
+    <div class="alert alert-danger">@errorMessage</div>
+}
+<EditForm Model="model" OnValidSubmit="HandleSubmit" FormName="CreateVariantForm">
+    <DataAnnotationsValidator />
+
+    <div class="mb-3">
+        <label class="form-label">Select Product</label>
+        <InputSelect class="form-select" @bind-Value="model.ProductId">
+            <option value="0">-- Select Product --</option>
+            @if (products != null)
+            {
+                @foreach (var product in products.Data)
+                {
+                    <option value="@product.Id">@product.Name</option>
+                }
+            }
+        </InputSelect>
+        <ValidationMessage For="() => model.ProductId" />
+    </div>
+
+   @*  <div class="mb-3">
+        <label class="form-label">Variant Name</label>
+        <InputText class="form-control" @bind-Value="model.VariantName" />
+        <ValidationMessage For="() => model.VariantName" />
+    </div> *@
+    <div class="mb-3">
+        <label class="form-label">Select Variant</label>
+        <InputSelect class="form-select" @bind-Value="model.VariantName">
+            <option value="">-- Select Variant --</option>
+            @if (Variant != null)
+            {
+                @foreach (var variant in Variant.Data)
+                {
+                    <option value="@variant.Name">@variant.Name</option>
+                }
+            }
+        </InputSelect>
+        <ValidationMessage For="() => model.VariantName" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Options (comma separated)</label>
+        <InputText class="form-control" @bind-Value="optionsInput" placeholder="e.g. S, M, L" />
+    </div>
+
+    <button type="submit" class="btn btn-primary" disabled="@isLoading">
+        @(isLoading ? "Saving..." : "Create Variant")
+    </button>
+</EditForm>
+
+@code {
+    private CreateVariantDto model = new();
+    private PaginatedResponseDto<ProductDto>? products;
+    private PaginatedResponseDto<VariantMasterDto>? Variant = new();
+    private string? successMessage;
+    private string? errorMessage;
+    private bool isLoading;
+    private string optionsInput = string.Empty;  // add this
+    CancellationToken cancellationToken = default;
+    private int pageNumber = 1;
+    private int pageSize = 10;
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadProducts();
+        await LoadVariants();
+    }
+    
+
+    private async Task LoadProducts()
+    {
+        try
+        {
+            
+            products = await productService.GetAllProductsAsync(pageNumber, pageSize);
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error loading products: {ex.Message}";
+        }
+    }
+    private async Task LoadVariants()
+    {
+        try
+        {
+            Variant = await variantMasterServices.GetAllAsync(pageNumber, pageSize,cancellationToken);
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error loading Variants: {ex.Message}";
+        }
+    }
+    private async Task HandleSubmit()
+    {
+        isLoading = true;
+        successMessage = null;
+        errorMessage = null;
+        try
+        {
+            model.VariantOption = optionsInput.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(o => o.Trim()).ToList();
+            var response = await variantService.CreateVariantAsync(model, cancellationToken);
+            if (response.IsSuccessStatusCode)
+            {
+                successMessage = "Variant created successfully!";
+                model = new();
+            }
+            else
+            {
+                errorMessage = "Failed to create Variant. Please try again.";
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error: {ex.Message}";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+}

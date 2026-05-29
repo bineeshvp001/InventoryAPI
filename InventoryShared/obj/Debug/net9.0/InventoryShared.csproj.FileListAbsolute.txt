@@ -1,0 +1,11 @@
+D:\ViknCodesMachineTest\InventorySolution\InventoryShared\bin\Debug\net9.0\InventoryShared.deps.json
+D:\ViknCodesMachineTest\InventorySolution\InventoryShared\bin\Debug\net9.0\InventoryShared.dll
+D:\ViknCodesMachineTest\InventorySolution\InventoryShared\bin\Debug\net9.0\InventoryShared.pdb
+D:\ViknCodesMachineTest\InventorySolution\InventoryShared\obj\Debug\net9.0\InventoryShared.GeneratedMSBuildEditorConfig.editorconfig
+D:\ViknCodesMachineTest\InventorySolution\InventoryShared\obj\Debug\net9.0\InventoryShared.AssemblyInfoInputs.cache
+D:\ViknCodesMachineTest\InventorySolution\InventoryShared\obj\Debug\net9.0\InventoryShared.AssemblyInfo.cs
+D:\ViknCodesMachineTest\InventorySolution\InventoryShared\obj\Debug\net9.0\InventoryShared.csproj.CoreCompileInputs.cache
+D:\ViknCodesMachineTest\InventorySolution\InventoryShared\obj\Debug\net9.0\InventoryShared.dll
+D:\ViknCodesMachineTest\InventorySolution\InventoryShared\obj\Debug\net9.0\refint\InventoryShared.dll
+D:\ViknCodesMachineTest\InventorySolution\InventoryShared\obj\Debug\net9.0\InventoryShared.pdb
+D:\ViknCodesMachineTest\InventorySolution\InventoryShared\obj\Debug\net9.0\ref\InventoryShared.dll

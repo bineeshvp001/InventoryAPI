@@ -1,0 +1,93 @@
+@page "/view-subvariants"
+@using InventoryShared.Models.DTOs.Variant
+@rendermode InteractiveServer
+@inject VariantServices services
+
+<h3>Sub Variants</h3>
+
+@if (errorMessage != null)
+{
+    <div class="alert alert-danger">@errorMessage</div>
+}
+
+@if (subVariants == null)
+{
+    <p>Loading...</p>
+}
+else if (!subVariants.Data.Any())
+{
+    <p>No sub variants found.</p>
+}
+else
+{
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>#</th>
+                <th>Sub Variant</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var (item, index) in subVariants.Data.Select((s, i) => (s, i + 1)))
+            {
+                <tr>
+                    <td>@index</td>
+                    <td>@item.SubVariantName</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="d-flex gap-1 align-items-center mt-3 flex-wrap">
+        <button class="btn btn-outline-primary btn-sm" @onclick="PrevPage" disabled="@(pageNumber == 1)">«</button>
+
+        @for (int i = 1; i <= subVariants.TotalPages; i++)
+        {
+            var currentPage = i;
+            <button class="btn btn-sm @(currentPage == pageNumber ? "btn-primary" : "btn-outline-primary")"
+                    @onclick="() => GoToPage(currentPage)">
+                @currentPage
+            </button>
+        }
+
+        <button class="btn btn-outline-primary btn-sm" @onclick="NextPage" disabled="@(pageNumber >= subVariants.TotalPages)">»</button>
+        <span class="ms-2">Total Records: <strong>@subVariants.TotalCount</strong></span>
+    </div>
+
+}
+
+@code {
+    private PaginatedResponseDto<SubVariantDto>? subVariants;
+    private string? errorMessage;
+    private int pageNumber = 1;
+    private int pageSize = 10;
+
+    protected override async Task OnInitializedAsync() => await LoadData();
+
+    private async Task LoadData()
+    {
+        try
+        {
+            subVariants = await services.GetSubVariantsAsync(pageNumber, pageSize);
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error: {ex.Message}";
+        }
+    }
+    private async Task GoToPage(int page)
+    {
+        pageNumber = page;
+        await LoadData();
+    }
+
+    private async Task PrevPage()
+    {
+        if (pageNumber > 1) { pageNumber--; await LoadData(); }
+    }
+
+    private async Task NextPage()
+    {
+        if (pageNumber < subVariants!.TotalPages) { pageNumber++; await LoadData(); }
+    }
+}

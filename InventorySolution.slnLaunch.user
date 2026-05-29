@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "InventoryAPI\\InventoryAPI.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "InventoryUI\\InventoryUI.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

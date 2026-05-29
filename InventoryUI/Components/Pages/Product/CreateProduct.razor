@@ -1,0 +1,70 @@
+﻿@page "/create-product"
+@using InventoryShared.Models.DTOs.Product
+@rendermode InteractiveServer
+@inject ProductServices services
+
+<h3>Create Product</h3>
+@if (successMessage != null)
+{
+    <div class="alert alert-success">@successMessage</div>
+}
+@if (errorMessage != null)
+{
+    <div class="alert alert-danger">@errorMessage</div>
+}
+<EditForm Model="model" OnValidSubmit="HandleSubmit" FormName="CreateProductForm">
+    <DataAnnotationsValidator />
+
+    <div class="mb-3">
+        <label class="form-label">Product Name</label>
+        <InputText class="form-control" @bind-Value="model.Name" />
+        <ValidationMessage For="() => model.Name" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Description</label>
+        <InputText class="form-control" @bind-Value="model.Description" />
+        <ValidationMessage For="() => model.Description" />
+    </div>
+
+    <button type="submit" class="btn btn-primary" disabled="@isLoading">
+        @(isLoading ? ("Saving...") : ("Create Product"))
+    </button>
+</EditForm>
+@code {
+    private CreateProductDto model = new();
+    private bool isLoading;
+    private string? successMessage;
+    private string? errorMessage;
+
+
+
+    private async Task HandleSubmit()
+    {
+        isLoading = true;
+        successMessage = null;
+        errorMessage = null;
+        try
+        {
+            var response = await services.CreateProductAsync(model);
+            if (response.IsSuccessStatusCode)
+            {
+                successMessage = "Product created successfully!";
+                model = new();
+            }
+            else
+            {
+                errorMessage = "Failed to create product. Please try again.";
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error: {ex.Message}";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+}

@@ -1,0 +1,309 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\ViknCodesMachineTest\\InventorySolution\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|d:\\vikncodesmachinetest\\inventorysolution\\inventoryapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|solutionrelative:inventoryapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|d:\\vikncodesmachinetest\\inventorysolution\\inventoryapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|solutionrelative:inventoryapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7041AF6A-B143-49CB-915E-34D8A9B2BC3E}|InventoryUI\\InventoryUI.csproj|d:\\vikncodesmachinetest\\inventorysolution\\inventoryui\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{7041AF6A-B143-49CB-915E-34D8A9B2BC3E}|InventoryUI\\InventoryUI.csproj|solutionrelative:inventoryui\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7041AF6A-B143-49CB-915E-34D8A9B2BC3E}|InventoryUI\\InventoryUI.csproj|d:\\vikncodesmachinetest\\inventorysolution\\inventoryui\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7041AF6A-B143-49CB-915E-34D8A9B2BC3E}|InventoryUI\\InventoryUI.csproj|solutionrelative:inventoryui\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7041AF6A-B143-49CB-915E-34D8A9B2BC3E}|InventoryUI\\InventoryUI.csproj|d:\\vikncodesmachinetest\\inventorysolution\\inventoryui\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{7041AF6A-B143-49CB-915E-34D8A9B2BC3E}|InventoryUI\\InventoryUI.csproj|solutionrelative:inventoryui\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|d:\\vikncodesmachinetest\\inventorysolution\\inventoryapi\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|solutionrelative:inventoryapi\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|d:\\vikncodesmachinetest\\inventorysolution\\inventoryapi\\migrations\\20260525064654_dbtablesadded.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|solutionrelative:inventoryapi\\migrations\\20260525064654_dbtablesadded.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|d:\\vikncodesmachinetest\\inventorysolution\\inventoryapi\\repo\\variantrepo\\variantrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|solutionrelative:inventoryapi\\repo\\variantrepo\\variantrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|d:\\vikncodesmachinetest\\inventorysolution\\inventoryapi\\controllers\\variantmastercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|solutionrelative:inventoryapi\\controllers\\variantmastercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|d:\\vikncodesmachinetest\\inventorysolution\\inventoryapi\\controllers\\variantcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|solutionrelative:inventoryapi\\controllers\\variantcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|d:\\vikncodesmachinetest\\inventorysolution\\inventoryapi\\controllers\\stockcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|solutionrelative:inventoryapi\\controllers\\stockcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|d:\\vikncodesmachinetest\\inventorysolution\\inventoryapi\\repo\\variantmasterrepo\\variantmasterrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|solutionrelative:inventoryapi\\repo\\variantmasterrepo\\variantmasterrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|d:\\vikncodesmachinetest\\inventorysolution\\inventoryapi\\errorhandling\\exceptionmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|solutionrelative:inventoryapi\\errorhandling\\exceptionmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|d:\\vikncodesmachinetest\\inventorysolution\\inventoryapi\\repo\\stockrepo\\stockrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|solutionrelative:inventoryapi\\repo\\stockrepo\\stockrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|d:\\vikncodesmachinetest\\inventorysolution\\inventoryapi\\repo\\productrepo\\productrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|solutionrelative:inventoryapi\\repo\\productrepo\\productrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|d:\\vikncodesmachinetest\\inventorysolution\\inventoryapi\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|solutionrelative:inventoryapi\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|d:\\vikncodesmachinetest\\inventorysolution\\inventoryapi\\repo\\productrepo\\iproductrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C05160FC-B655-4C43-B1C4-D86B0A75B1D0}|InventoryAPI\\InventoryAPI.csproj|solutionrelative:inventoryapi\\repo\\productrepo\\iproductrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryUI\\appsettings.json",
+              "RelativeDocumentMoniker": "InventoryUI\\appsettings.json",
+              "ToolTip": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryUI\\appsettings.json",
+              "RelativeToolTip": "InventoryUI\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-05-27T06:38:02.714Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryUI\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "InventoryUI\\Properties\\launchSettings.json",
+              "ToolTip": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryUI\\Properties\\launchSettings.json",
+              "RelativeToolTip": "InventoryUI\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-05-27T06:32:34.636Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "InventoryAPI\\Properties\\launchSettings.json",
+              "ToolTip": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\Properties\\launchSettings.json",
+              "RelativeToolTip": "InventoryAPI\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-05-27T06:26:34.501Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\appsettings.json",
+              "RelativeDocumentMoniker": "InventoryAPI\\appsettings.json",
+              "ToolTip": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\appsettings.json",
+              "RelativeToolTip": "InventoryAPI\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-05-27T06:26:21.727Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "20260525064654_DbTablesAdded.cs",
+              "DocumentMoniker": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\Migrations\\20260525064654_DbTablesAdded.cs",
+              "RelativeDocumentMoniker": "InventoryAPI\\Migrations\\20260525064654_DbTablesAdded.cs",
+              "ToolTip": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\Migrations\\20260525064654_DbTablesAdded.cs",
+              "RelativeToolTip": "InventoryAPI\\Migrations\\20260525064654_DbTablesAdded.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAgwDEAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-27T05:47:03.759Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "VariantController.cs",
+              "DocumentMoniker": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\Controllers\\VariantController.cs",
+              "RelativeDocumentMoniker": "InventoryAPI\\Controllers\\VariantController.cs",
+              "ToolTip": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\Controllers\\VariantController.cs",
+              "RelativeToolTip": "InventoryAPI\\Controllers\\VariantController.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABQAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-27T05:07:04.485Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "StockController.cs",
+              "DocumentMoniker": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\Controllers\\StockController.cs",
+              "RelativeDocumentMoniker": "InventoryAPI\\Controllers\\StockController.cs",
+              "ToolTip": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\Controllers\\StockController.cs",
+              "RelativeToolTip": "InventoryAPI\\Controllers\\StockController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-27T05:07:02.107Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "VariantMasterRepo.cs",
+              "DocumentMoniker": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\Repo\\VariantMasterRepo\\VariantMasterRepo.cs",
+              "RelativeDocumentMoniker": "InventoryAPI\\Repo\\VariantMasterRepo\\VariantMasterRepo.cs",
+              "ToolTip": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\Repo\\VariantMasterRepo\\VariantMasterRepo.cs",
+              "RelativeToolTip": "InventoryAPI\\Repo\\VariantMasterRepo\\VariantMasterRepo.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAgwBwAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-27T05:06:31.881Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "VariantRepo.cs",
+              "DocumentMoniker": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\Repo\\VariantRepo\\VariantRepo.cs",
+              "RelativeDocumentMoniker": "InventoryAPI\\Repo\\VariantRepo\\VariantRepo.cs",
+              "ToolTip": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\Repo\\VariantRepo\\VariantRepo.cs",
+              "RelativeToolTip": "InventoryAPI\\Repo\\VariantRepo\\VariantRepo.cs",
+              "ViewState": "AgIAAFMAAAAAAAAAAAAwwG8AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-27T04:48:30.938Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "StockRepo.cs",
+              "DocumentMoniker": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\Repo\\StockRepo\\StockRepo.cs",
+              "RelativeDocumentMoniker": "InventoryAPI\\Repo\\StockRepo\\StockRepo.cs",
+              "ToolTip": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\Repo\\StockRepo\\StockRepo.cs",
+              "RelativeToolTip": "InventoryAPI\\Repo\\StockRepo\\StockRepo.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAAAwwDwAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-27T04:45:43.703Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\Program.cs",
+              "RelativeDocumentMoniker": "InventoryAPI\\Program.cs",
+              "ToolTip": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\Program.cs",
+              "RelativeToolTip": "InventoryAPI\\Program.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAABcAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-27T04:39:57.376Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ExceptionMiddleware.cs",
+              "DocumentMoniker": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\ErrorHandling\\ExceptionMiddleware.cs",
+              "RelativeDocumentMoniker": "InventoryAPI\\ErrorHandling\\ExceptionMiddleware.cs",
+              "ToolTip": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\ErrorHandling\\ExceptionMiddleware.cs",
+              "RelativeToolTip": "InventoryAPI\\ErrorHandling\\ExceptionMiddleware.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-27T04:37:09.363Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "VariantMasterController.cs",
+              "DocumentMoniker": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\Controllers\\VariantMasterController.cs",
+              "RelativeDocumentMoniker": "InventoryAPI\\Controllers\\VariantMasterController.cs",
+              "ToolTip": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\Controllers\\VariantMasterController.cs",
+              "RelativeToolTip": "InventoryAPI\\Controllers\\VariantMasterController.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAACgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-27T04:29:03.959Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "ProductController.cs",
+              "DocumentMoniker": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\Controllers\\ProductController.cs",
+              "RelativeDocumentMoniker": "InventoryAPI\\Controllers\\ProductController.cs",
+              "ToolTip": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\Controllers\\ProductController.cs",
+              "RelativeToolTip": "InventoryAPI\\Controllers\\ProductController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-27T04:28:54.154Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "ProductRepo.cs",
+              "DocumentMoniker": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\Repo\\ProductRepo\\ProductRepo.cs",
+              "RelativeDocumentMoniker": "InventoryAPI\\Repo\\ProductRepo\\ProductRepo.cs",
+              "ToolTip": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\Repo\\ProductRepo\\ProductRepo.cs",
+              "RelativeToolTip": "InventoryAPI\\Repo\\ProductRepo\\ProductRepo.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAA1wCYAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-27T03:57:11.301Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "IProductRepo.cs",
+              "DocumentMoniker": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\Repo\\ProductRepo\\IProductRepo.cs",
+              "RelativeDocumentMoniker": "InventoryAPI\\Repo\\ProductRepo\\IProductRepo.cs",
+              "ToolTip": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryAPI\\Repo\\ProductRepo\\IProductRepo.cs",
+              "RelativeToolTip": "InventoryAPI\\Repo\\ProductRepo\\IProductRepo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAABlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-27T03:56:32.754Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryUI\\Program.cs",
+              "RelativeDocumentMoniker": "InventoryUI\\Program.cs",
+              "ToolTip": "D:\\ViknCodesMachineTest\\InventorySolution\\InventoryUI\\Program.cs",
+              "RelativeToolTip": "InventoryUI\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-27T03:40:47.814Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

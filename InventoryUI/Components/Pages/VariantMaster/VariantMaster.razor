@@ -1,0 +1,254 @@
+@page "/variant-master"
+@rendermode InteractiveServer
+@using InventoryShared.Models.DTOs.VariantMaster
+@inject VariantMasterServices variantMasterService
+
+<h3>Variant Master</h3>
+
+@if (successMessage != null)
+{
+    <div class="alert alert-success">@successMessage</div>
+}
+@if (errorMessage != null)
+{
+    <div class="alert alert-danger">@errorMessage</div>
+}
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card p-3 mb-4">
+            <h5>Add Variant Master</h5>
+            <EditForm Model="model" OnValidSubmit="HandleSubmit" FormName="VariantMasterForm">
+                <DataAnnotationsValidator />
+                <div class="mb-3">
+                    <label class="form-label">Variant Name</label>
+                    <InputText class="form-control" @bind-Value="model.Name" placeholder="e.g. Size, Color" />
+                    <ValidationMessage For="() => model.Name" />
+                </div>
+                <button type="submit" class="btn btn-primary" disabled="@isLoading">
+                    @(isLoading ? "Saving..." : "Add")
+                </button>
+            </EditForm>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        @if (variantMasters == null)
+        {
+            <p>Loading...</p>
+        }
+        else if (!variantMasters.Data.Any())
+        {
+            <p>No variant masters found.</p>
+        }
+        else
+        {
+            <table class="table table-bordered table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var variant in variantMasters.Data)
+                    {
+                        <tr>
+                            <td>@variant.Id</td>
+                            <td>@variant.Name</td>
+                            <td>
+                                <button class="btn btn-warning btn-sm me-1" @onclick="() => StartEdit(variant.Id, variant.Name)">Edit</button>
+                                <button class="btn btn-danger btn-sm" @onclick="() => DeleteVariantMasterData(variant.Id)">Delete</button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="d-flex gap-1 align-items-center mt-3 flex-wrap">
+                <button class="btn btn-outline-primary btn-sm" @onclick="PrevPage" disabled="@(pageNumber == 1)">«</button>
+
+                @for (int i = 1; i <= variantMasters.TotalPages; i++)
+                {
+                    var currentPage = i;
+                    <button class="btn btn-sm @(currentPage == pageNumber ? "btn-primary" : "btn-outline-primary")"
+                            @onclick="() => GoToPage(currentPage)">
+                        @currentPage
+                    </button>
+                }
+
+                <button class="btn btn-outline-primary btn-sm" @onclick="NextPage" disabled="@(pageNumber >= variantMasters.TotalPages)">»</button>
+                <span class="ms-2">Total Records: <strong>@variantMasters.TotalCount</strong></span>
+            </div>
+        }
+    </div>
+</div>
+
+@if (editingId != null)
+{
+    <div class="modal d-block" style="background:rgba(0,0,0,0.5)">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Variant</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Variant Name</label>
+                        <input class="form-control" @bind="editModel.Name" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-success" @onclick="SaveEdit">Save</button>
+                    <button class="btn btn-secondary" @onclick="CancelEdit">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+
+    private CreateVariantMasterDto model = new();
+    private PaginatedResponseDto<VariantMasterDto>? variantMasters;
+
+    CancellationToken cancellationToken = default;
+    private string? successMessage;
+    private string? errorMessage;
+    private bool isLoading;
+    private int pageNumber = 1;
+    private int pageSize = 10;
+    private int? editingId;
+    private UpdateVariantMasterDto editModel = new();
+
+
+    protected override async Task OnInitializedAsync() => await LoadData();
+
+    private async Task LoadData()
+    {
+        try
+        {
+            variantMasters = await variantMasterService.GetAllAsync(pageNumber, pageSize, cancellationToken);
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error loading data: {ex.Message}";
+        }
+    }
+
+    private async Task HandleSubmit()
+    {
+        isLoading = true;
+        successMessage = null;
+        errorMessage = null;
+        try
+        {
+            var response = await variantMasterService.CreateAsync(model);
+            if (response.IsSuccessStatusCode)
+            {
+                successMessage = "Variant master added successfully!";
+                model = new();
+                await LoadData();
+            }
+            else
+            {
+                errorMessage = await response.Content.ReadAsStringAsync();
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error: {ex.Message}";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+    private async Task GoToPage(int page)
+    {
+        pageNumber = page;
+        await LoadData();
+    }
+
+    // private async Task Delete(int id)
+    // {
+    //     try
+    //     {
+    //         var response = await variantMasterService.DeleteAsync(id);
+    //         if (response.IsSuccessStatusCode)
+    //         {
+    //             successMessage = "Deleted successfully!";
+    //             await LoadData();
+    //         }
+    //         else
+    //         {
+    //             errorMessage = "Failed to delete.";
+    //         }
+    //     }
+    //     catch (Exception ex)
+    //     {
+    //         errorMessage = $"Error: {ex.Message}";
+    //     }
+    // }
+    private async Task PrevPage()
+    {
+        if (pageNumber > 1) { pageNumber--; await LoadData(); }
+    }
+
+    private async Task NextPage()
+    {
+        if (pageNumber < variantMasters!.TotalPages) { pageNumber++; await LoadData(); }
+    }
+    private void StartEdit(int Id, string Name)
+    {
+        editingId = Id;
+        var product = variantMasters?.Data.FirstOrDefault(p => p.Id == Id);
+        editModel = new UpdateVariantMasterDto { Name = product?.Name };
+    }
+    private void CancelEdit()
+    {
+        editingId = null;
+        editModel = new();
+    }
+    private async Task DeleteVariantMasterData(int id)
+    {
+        try
+        {
+            var response = await variantMasterService.DeleteAsync(id);
+            if (response.IsSuccessStatusCode)
+            {
+                successMessage = "Variant deleted successfully!";
+                await LoadData();
+            }
+            else
+            {
+                errorMessage = "Failed to delete variant.";
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error: {ex.Message}";
+        }
+    }
+    private async Task SaveEdit()
+    {
+        try
+        {
+            var response = await variantMasterService.UpdateVariantAsync(editingId!.Value, editModel);
+            if (response.IsSuccessStatusCode)
+            {
+                successMessage = "Variant updated successfully!";
+                editingId = null;
+                await LoadData();
+            }
+            else
+            {
+                errorMessage = "Failed to update Variant.";
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error: {ex.Message}";
+        }
+    }
+}

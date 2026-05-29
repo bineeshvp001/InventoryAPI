@@ -1,0 +1,103 @@
+@page "/add-stock"
+@rendermode InteractiveServer
+@using InventoryShared.Models.DTOs.Stock
+@using InventoryShared.Models.DTOs.Variant
+@inject StockServices stockService
+@inject VariantServices variantService
+
+<h3>Add Stock</h3>
+
+@if (successMessage != null)
+{
+    <div class="alert alert-success">@successMessage</div>
+}
+@if (errorMessage != null)
+{
+    <div class="alert alert-danger">@errorMessage</div>
+}
+
+<div class="row">
+    <div class="col-md-5">
+        <div class="card p-3">
+            <div class="mb-3">
+                <label class="form-label">Select Sub Variant</label>
+                <select class="form-select" @bind="model.SubVariantId">
+                    <option value="0">-- Select Sub Variant --</option>
+                    @if (subVariants != null)
+                    {
+                        @foreach (var sv in subVariants.Data)
+                        {
+                            <option value="@sv.Id">@sv.SubVariantName</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Quantity</label>
+                <input type="number" class="form-control" @bind="model.Quantity" min="1" />
+            </div>
+            <button class="btn btn-success" @onclick="HandleAddStock" disabled="@isLoading">
+                @(isLoading ? "Saving..." : "Add Stock")
+            </button>
+        </div>
+    </div>
+</div>
+
+@code {
+    private AddStockDto model = new();
+    private PaginatedResponseDto<SubVariantDto>? subVariants;
+    private string? successMessage;
+    private string? errorMessage;
+    private bool isLoading;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            subVariants = await variantService.GetSubVariantsAsync(1, 100);
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error loading sub variants: {ex.Message}";
+        }
+    }
+
+    private async Task HandleAddStock()
+    {
+        if (model.SubVariantId == 0)
+        {
+            errorMessage = "Please select a sub variant";
+            return;
+        }
+        if (model.Quantity <= 0)
+        {
+            errorMessage = "Quantity must be greater than 0";
+            return;
+        }
+
+        isLoading = true;
+        successMessage = null;
+        errorMessage = null;
+        try
+        {
+            var response = await stockService.AddStockAsync(model);
+            if (response.IsSuccessStatusCode)
+            {
+                successMessage = "Stock added successfully!";
+                model = new();
+            }
+            else
+            {
+                errorMessage = await response.Content.ReadAsStringAsync();
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error: {ex.Message}";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+}

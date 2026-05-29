@@ -1,0 +1,214 @@
+@page "/view-variants"
+@using InventoryShared.Models.DTOs.Variant
+@using InventoryShared.Models.DTOs.VariantMaster
+@rendermode InteractiveServer
+@inject VariantServices variantservices
+
+<h3>Variants</h3>
+@if (successMessage != null)
+{
+    <div class="alert alert-success">@successMessage</div>
+}
+@if (errorMessage != null)
+{
+    <div class="alert alert-danger">@errorMessage</div>
+}
+@if (variants == null)
+{
+    <p>Loading...</p>
+}
+else if (!variants.Data.Any())
+{
+    <p>No variants found.</p>
+}
+else
+{
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                @*  <th hidden="hidden">Id</th> *@
+                <th>Product</th>
+                <th>Variant Name</th>
+                <th>Options</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var variant in variants.Data)
+            {
+                <tr>
+                    @* <td>@variant.Id</td> *@
+                    <td>@variant.ProductName</td>
+                    <td>@variant.Name</td>
+                    <td>
+                        @foreach (var option in variant.VariantOptions)
+                        {
+                            <span class="badge bg-secondary me-1">@option.Value</span>
+                        }
+                    </td>
+                    <td>
+                        <button class="btn btn-warning btn-sm me-1" @onclick="() => StartEdit(variant.Id, variant.Name)">Edit</button>
+                        <button class="btn btn-danger btn-sm" @onclick="() => DeleteVariantMasterData(variant.Id)">Delete</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="d-flex gap-1 align-items-center mt-3 flex-wrap">
+        <button class="btn btn-outline-primary btn-sm" @onclick="PrevPage" disabled="@(pageNumber == 1)">«</button>
+
+        @for (int i = 1; i <= variants.TotalPages; i++)
+        {
+            var currentPage = i;
+            <button class="btn btn-sm @(currentPage == pageNumber ? "btn-primary" : "btn-outline-primary")"
+                    @onclick="() => GoToPage(currentPage)">
+                @currentPage
+            </button>
+        }
+
+        <button class="btn btn-outline-primary btn-sm" @onclick="NextPage" disabled="@(pageNumber >= variants.TotalPages)">»</button>
+        <span class="ms-2">Total Records: <strong>@variants.TotalCount</strong></span>
+    </div>
+}
+@if (editingId != null)
+{
+    <div class="modal d-block" style="background:rgba(0,0,0,0.5)">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Variant</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Variant Name</label>
+                        <input class="form-control" @bind="editModel.VariantName" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Options (comma separated)</label>
+                        <input class="form-control" @bind="editOptionsInput" placeholder="e.g. S, M, L" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-success" @onclick="SaveEdit">Save</button>
+                    <button class="btn btn-secondary" @onclick="CancelEdit">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+
+
+
+    private PaginatedResponseDto<VariantDto>? variants;
+    private string? errorMessage = null;
+    private string? successMessage = null;
+    private int pageNumber = 1;
+    private int pageSize = 10;
+    private int? editingId;
+    private UpdateVariantDto editModel = new();
+    private string editOptionsInput = string.Empty;
+
+    CancellationToken cancellationToken = default;
+
+    private async Task LoadVariants()
+    {
+        try
+        {
+            variants = await variantservices.Variants(pageNumber, pageSize);
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error loading Variants: {ex.Message}";
+        }
+    }
+
+    protected override async Task OnInitializedAsync() => await LoadVariants();
+
+    private async Task PrevPage()
+    {
+        if (pageNumber > 1) { pageNumber--; await LoadVariants(); }
+    }
+    private async Task GoToPage(int page)
+    {
+        pageNumber = page;
+        await LoadVariants();
+    }
+
+    private async Task NextPage()
+    {
+        if (pageNumber < variants!.TotalPages) { pageNumber++; await LoadVariants(); }
+    }
+    private void StartEdit(int Id, string Name)
+    {
+        editingId = Id;
+        var variant = variants?.Data.FirstOrDefault(p => p.Id == Id);
+        editModel = new UpdateVariantDto { VariantName = variant?.Name };
+        editOptionsInput = variant?.VariantOptions != null
+            ? string.Join(", ", variant.VariantOptions.Select(o => o.Value))
+            : string.Empty;
+    }
+    private void CancelEdit()
+    {
+        editingId = null;
+        editModel = new();
+        editOptionsInput = string.Empty;
+    }
+    private async Task SaveEdit()
+    {
+        successMessage = null;
+        errorMessage = null;
+        try
+        {
+            editModel.VariantOption = editOptionsInput
+                .Split(',', StringSplitOptions.RemoveEmptyEntries)
+                .Select(o => o.Trim())
+                .ToList();
+            var response = await variantservices.UpdateVariantAsync(editingId!.Value, editModel);
+            if (response.IsSuccessStatusCode)
+            {
+
+                successMessage = "Variant updated successfully!";
+                await LoadVariants();
+                editingId = null;
+
+            }
+            else
+            {
+                errorMessage = "Failed to update Variant.";
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error: {ex.Message}";
+        }
+    }
+    private async Task DeleteVariantMasterData(int id, CancellationToken cancellationToken = default)
+    {
+        successMessage = null;
+        errorMessage = null;
+        try
+        {
+            var response = await variantservices.DeleteVariantAsync(id, cancellationToken);
+            if (response.IsSuccessStatusCode)
+            {
+                successMessage = "Variant deleted successfully!";
+                await LoadVariants();
+               
+                // successMessage = "Variant deleted successfully!";
+                // await LoadVariants();
+            }
+            else
+            {
+                errorMessage = "Failed to delete variant.";
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Error: {ex.Message}";
+        }
+    }
+
+}

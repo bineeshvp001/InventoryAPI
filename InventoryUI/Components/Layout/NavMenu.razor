@@ -1,0 +1,95 @@
+﻿@rendermode InteractiveServer
+<div class="top-row ps-3 navbar navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="">InventoryUI</a>
+    </div>
+</div>
+
+<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+
+<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
+    <nav class="nav flex-column">
+
+        <div class="nav-item px-3">
+            <button class="nav-link btn btn-link w-100 text-start" @onclick="ToggleMember" @onclick:stopPropagation="true">
+                <span class="bi bi-people-fill-nav-menu" aria-hidden="true"></span> Product
+                <span class="float-end">@(showMember ? "▲" : "▼")</span>
+            </button>
+        </div>
+
+        @if (showMember)
+        {
+            <div class="nav-item px-4">
+                <NavLink class="nav-link" href="create-product">
+                    <span class="bi bi-person-fill-nav-menu" aria-hidden="true"></span> Add Product
+                </NavLink>
+            </div>
+            <div class="nav-item px-4">
+                <NavLink class="nav-link" href="view-products">
+                    <span class="bi bi-people-fill-nav-menu" aria-hidden="true"></span> View Products
+                </NavLink>
+            </div>
+        }
+
+        <div class="nav-item px-3">
+            <button class="nav-link btn btn-link w-100 text-start" @onclick="ToggleVariant" @onclick:stopPropagation="true">
+                <span class="bi bi-tags" aria-hidden="true"></span> Variants
+                <span class="float-end">@(showVariant ? "▲" : "▼")</span>
+            </button>
+        </div>
+        @if (showVariant)
+        {
+            <div class="nav-item px-4">
+                <NavLink class="nav-link" href="create-variant">
+                    <span class="bi bi-plus-circle" aria-hidden="true"></span> Create Variants
+                </NavLink>
+            </div>
+            <div class="nav-item px-4">
+                <NavLink class="nav-link" href="view-variants">
+                    <span class="bi bi-list-ul" aria-hidden="true"></span> View Variants
+                </NavLink>
+            </div>
+            <div class="nav-item px-4">
+                <NavLink class="nav-link" href="view-subvariants">
+                    <span class="bi bi-list-ul" aria-hidden="true"></span> View Sub Variants
+                </NavLink>
+            </div>
+            <div class="nav-item px-4">
+                <NavLink class="nav-link" href="variant-master">
+                    <span class="bi bi-gear" aria-hidden="true"></span> Variant Master
+                </NavLink>
+            </div>
+        }
+       @*   *@
+
+        <div class="nav-item px-3">
+            <button class="nav-link btn btn-link w-100 text-start" @onclick="ToggleStock" @onclick:stopPropagation="true">
+                <span class="bi bi-box-seam" aria-hidden="true"></span> Stock
+                <span class="float-end">@(showStock ? "▲" : "▼")</span>
+            </button>
+        </div>
+        @if (showStock)
+        {
+            <div class="nav-item px-4">
+                <NavLink class="nav-link" href="add-stock">
+                    <span class="bi bi-plus-circle" aria-hidden="true"></span> Add Stock
+                </NavLink>
+            </div>
+            <div class="nav-item px-4">
+                <NavLink class="nav-link" href="view-stock">
+                    <span class="bi bi-list-ul" aria-hidden="true"></span> View Stock
+                </NavLink>
+            </div>
+        }
+
+    </nav>
+</div>
+
+@code {
+    private bool showMember = true;
+    private void ToggleMember() => showMember = !showMember;
+    private bool showVariant = false;
+    private void ToggleVariant() => showVariant = !showVariant;
+    private bool showStock = false;
+    private void ToggleStock() => showStock = !showStock;
+}
